@@ -12,7 +12,17 @@ module.exports = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
+      fontFamily: {
+        display: ['Cormorant Garamond', 'serif'],
+        body: ['Figtree', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'monospace'],
+      },
       colors: {
+        paper: '#F5F3E9',
+        forest: '#1A3626',
+        soil: '#2B231D',
+        honey: '#D48924',
+        sage: '#D3D9C9',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
