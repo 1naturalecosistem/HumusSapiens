@@ -2,67 +2,90 @@
 // Replace any image URL below with your own photography later.
 
 export const IMAGES = {
-  hero: "https://images.pexels.com/photos/17846380/pexels-photo-17846380.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1200&w=1600",
   soilHands: "https://images.pexels.com/photos/20960018/pexels-photo-20960018.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=700",
-  soilHands2: "https://images.pexels.com/photos/31374933/pexels-photo-31374933.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=700",
-  foodForest: "https://images.pexels.com/photos/17846380/pexels-photo-17846380.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  field: "https://images.pexels.com/photos/6474843/pexels-photo-6474843.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1000&w=1400",
   tentForest: "https://images.unsplash.com/photo-1642776475450-6f5cb5ff6c8c?auto=format&fit=crop&w=1200&q=80",
-  tent2: "https://images.unsplash.com/photo-1597420238523-6e8ee1fa2951?auto=format&fit=crop&w=900&q=80",
   beekeepers: "https://images.pexels.com/photos/2260932/pexels-photo-2260932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1000&w=800",
   honeyJar: "https://images.pexels.com/photos/4921856/pexels-photo-4921856.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1000&w=800",
-  honeycomb: "https://images.pexels.com/photos/28124217/pexels-photo-28124217.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  liguria: "https://images.pexels.com/photos/34503994/pexels-photo-34503994.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1200&w=1800",
-  liguria2: "https://images.pexels.com/photos/34503985/pexels-photo-34503985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400",
   community: "https://images.pexels.com/photos/31374933/pexels-photo-31374933.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1000&w=800",
+  luogo: "/luogo.jpg", // real Val Petronio photo provided by client
 };
 
 export const CONTACT = {
+  company: "Azienda Agricola \u201CHumus Sapiens\u201D di Giovanni Spena",
   address: "Loc. Baresi 15 · 16030 Castiglione Chiavarese (GE)",
   email: "hs.az.agri@gmail.com",
   phone: "+39 327 8160257",
   phoneRaw: "+393278160257",
-  region: "Alta Val Petronio · Liguria",
+  region: "Alta Val Petronio · Liguria · 672 m s.l.m.",
+  piva: "P.IVA 02446430999",
 };
 
 export const NAV = {
   it: [
     { id: "chi-siamo", label: "Chi Siamo" },
-    { id: "agricampeggio", label: "Agricampeggio" },
+    { id: "agricampeggio", label: "Ospitalità" },
     { id: "bee-humus", label: "Bee Humus" },
+    { id: "shop", label: "Shop" },
     { id: "raccolti", label: "R'Accolti" },
     { id: "il-luogo", label: "Il Luogo" },
     { id: "contatti", label: "Contatti" },
   ],
   en: [
     { id: "chi-siamo", label: "About" },
-    { id: "agricampeggio", label: "Regen Camp" },
+    { id: "agricampeggio", label: "Stay" },
     { id: "bee-humus", label: "Bee Humus" },
+    { id: "shop", label: "Shop" },
     { id: "raccolti", label: "R'Accolti" },
     { id: "il-luogo", label: "The Place" },
     { id: "contatti", label: "Contact" },
   ],
 };
 
+// Honey shop — extendable with new products later.
+export const SHOP = {
+  castagno: {
+    label: "/label_castagno.png",
+    accent: "#8a5a2b",
+    it: { name: "Miele di Castagno", note: "Estratto a freddo, non pastorizzato, integrale. Così come lo fanno le api.", tagline: "Delle colline dell'Alta Val Petronio" },
+    en: { name: "Chestnut Honey", note: "Cold-extracted, unpasteurised, whole. Just as the bees make it.", tagline: "From the hills of the Alta Val Petronio" },
+    sizes: [
+      { size: "250 g", price: "4,50" },
+      { size: "500 g", price: "7,00" },
+      { size: "1 kg", price: "13,00" },
+    ],
+  },
+  millefiori: {
+    label: "/label_millefiori.png",
+    accent: "#5a4a2b",
+    it: { name: "Miele Millefiori", note: "Piantate, curate, coltivate e raccolte a mano. Dentro il vasetto, nettare di fiori selvatici.", tagline: "Delle colline dell'Alta Val Petronio" },
+    en: { name: "Wildflower Honey", note: "Planted, tended, grown and hand-harvested. Inside the jar, nectar of wildflowers.", tagline: "From the hills of the Alta Val Petronio" },
+    sizes: [
+      { size: "250 g", price: "5,00" },
+      { size: "500 g", price: "7,50" },
+      { size: "1 kg", price: "14,00" },
+    ],
+  },
+};
+
 export const CONTENT = {
   it: {
     hero: {
-      kicker: "Azienda Agricola · Alta Val Petronio",
+      kicker: "Azienda Agricola Rigenerativa · Alta Val Petronio",
       line1: "Humus",
       line2: "Sapiens",
-      tagline: "Non coltiviamo la terra. Abitiamo un sistema vivo.",
+      tagline: "Terra · Persona · Comunità.",
       intro:
-        "Agricoltura rigenerativa, permacultura e cura della persona sulle alture di Castiglione Chiavarese, dove suolo, bosco e comunità crescono insieme.",
+        "Un'azienda agricola rigenerativa nell'entroterra di Sestri Levante, dentro la Rete Natura 2000. Coltiviamo suolo vivo, accogliamo persone, restituiamo più di quanto prendiamo.",
       scroll: "Scorri",
       cta: "Scopri il progetto",
     },
-    marquee: ["Rigenerativo non decorativo", "Natura", "Permacultura", "Benessere", "Comunità", "Suolo Vivo"],
+    marquee: ["Suolo vivo", "Permacultura", "One Health", "Rigenerativo non decorativo", "Comunità", "Biodiversità"],
     chiSiamo: {
       label: "Chi Siamo",
       heading: "La terra come",
       headingEm: "sistema da abitare",
       lead:
-        "Humus Sapiens è un'azienda agricola a conduzione familiare, immersa nell'Alta Val Petronio. Un luogo dove terra, cura e relazione si intrecciano per generare autonomia, fiducia e crescita.",
+        "Humus è lo strato più vivo del suolo, dove la materia si trasforma in nutrimento. Sapiens è la sapienza di chi impara osservando. Insieme sono il nome di questo posto e il suo programma.",
       chapters: [
         {
           n: "01",
@@ -72,9 +95,9 @@ export const CONTENT = {
         },
         {
           n: "02",
-          title: "Il Metodo",
+          title: "Permacultura & One Health",
           body:
-            "Ci ispiriamo alla permacultura e alla progettazione ecosistemica: osservare, progettare, agire con cura. Ogni scelta risponde a una logica di sistema, non di consumo.",
+            "Non un'estetica rurale, ma una logica di progettazione: osservare prima di agire, integrare invece che separare. Suolo, piante, animali e persone sono un solo sistema di salute.",
         },
         {
           n: "03",
@@ -84,106 +107,120 @@ export const CONTENT = {
         },
         {
           n: "04",
-          title: "La Rigenerazione",
+          title: "Rigenerazione, non conservazione",
           body:
-            "Un terreno rigenerato produce di più, trattiene più acqua, ospita più vita. Un essere umano rigenerato funziona meglio. La logica è la stessa.",
+            "L'obiettivo non è mantenere il fondo com'è, ma renderlo più ricco ogni anno. Più suolo vivo, più acqua trattenuta, più vita. La presenza umana contribuisce, non sottrae.",
         },
       ],
     },
     agricampeggio: {
-      label: "Agricampeggio Rigenerativo",
-      heading: "Un campo",
-      headingEm: "che rigenera",
+      label: "Ospitalità · Agricampeggio Rigenerativo",
+      heading: "Non una vacanza nel verde.",
+      headingEm: "Il ritmo di un fondo vero",
       lead:
-        "A 675 metri sul livello del mare, tra boschi di latifoglie e terrazzamenti, otto piazzole immerse in una food forest in sviluppo. Non un campeggio: un'area agricola in attiva rigenerazione, dove soggiornare significa entrare in contatto con i processi che tengono in vita il suolo.",
+        "Due ville in agriturismo e otto piazzole immerse in una food forest in sviluppo, a 672 metri di quota, dentro la Rete Natura 2000. Non un campeggio vicino alla natura: dentro un sistema che sta crescendo. A venti minuti dal mare di Sestri Levante, a un mondo di distanza.",
       stats: [
-        { v: "675 m", k: "sul livello del mare" },
-        { v: "8", k: "piazzole tra i terrazzamenti" },
-        { v: "L.R. 37/2007", k: "progetto autorizzato" },
+        { v: "672 m", k: "sul livello del mare" },
+        { v: "8 × 20 m²", k: "piazzole nella food forest" },
+        { v: "L.R. 37/2007", k: "agricampeggio autorizzato" },
       ],
       quote:
-        "La terra non è una risorsa da consumare. È un sistema da abitare — e abitarla bene è già, di per sé, una forma di cura.",
+        "Non è un campeggio vicino alla natura: è dentro un sistema che sta crescendo, dove ogni anno il fondo è più ricco del precedente.",
     },
     beeHumus: {
       label: "Bee Humus · Apicoltura Rigenerativa",
-      heading: "Sessanta colonie",
-      headingEm: "che cuciono un territorio",
+      heading: "Api delle",
+      headingEm: "rocce verdi",
       lead:
-        "L'apicoltura non è un'attività separata: è il tessuto connettivo del sistema agricolo. Sessanta colonie come nodi di una rete ecologica che restituisce coerenza a un paesaggio frammentato.",
+        "I nostri alveari lavorano su una flora che quasi non esiste altrove: le fioriture dei suoli ofiolitici della ZSC, con specie rare e spesso endemiche. Ne escono mieli con profili aromatici unici. Ma le api sono anche il più onesto degli indicatori: se stanno bene, il sistema sta bene.",
       points: [
         {
+          t: "Flora ofiolitica",
+          d: "Serpentiniti e diabasi selezionano una flora endemica che cresce solo qui: profili di miele che non esistono altrove.",
+        },
+        {
           t: "Selezione naturale",
-          d: "Regine selezionate per resistenza alla varroa, senza trattamenti chimici ripetuti. Ogni regina porta con sé l'informazione adattativa del territorio.",
+          d: "Regine selezionate per resistenza alla varroa, senza trattamenti chimici ripetuti. Ogni regina porta l'informazione adattativa del territorio.",
         },
         {
-          t: "Calendario trofico",
-          d: "Alberi da frutto, siepi mellifere e prati polifiti compongono fioriture continue. L'apiario diventa strumento diagnostico della biodiversità.",
-        },
-        {
-          t: "Tempo non estrattivo",
-          d: "La produzione segue i ritmi della colonia, non quelli del mercato. L'alveare mantiene la propria autonomia energetica.",
+          t: "Indicatore di salute",
+          d: "Presidio per gli impollinatori selvatici e strumento didattico. La produzione segue i ritmi della colonia, non del mercato.",
         },
       ],
-      quote:
-        "L'alveare non è una macchina da miele. È un organismo che pensa, decide, si adatta.",
+      quote: "L'alveare non è una macchina da miele. È un organismo che pensa, decide, si adatta.",
+    },
+    shop: {
+      label: "Shop · I mieli del fondo",
+      heading: "Miele delle fioriture",
+      headingEm: "ofiolitiche",
+      lead:
+        "Estratto a freddo, non pastorizzato, integrale — venduto direttamente, nel vetro, senza plastiche a contatto con l'alimento. Presto la selezione crescerà con nuovi prodotti del fondo.",
+      sizesLabel: "Formati disponibili",
+      soon: "Nuovi prodotti in arrivo",
+      order: "Ordina",
     },
     raccolti: {
       label: "R'Accolti · Agricoltura Sociale",
-      heading: "La terra è uno degli ambienti",
-      headingEm: "più onesti in cui trovarsi",
+      heading: "Il lavoro con la terra non è terapia.",
+      headingEm: "È realtà — per questo funziona",
       lead:
-        "R'Accolti accoglie persone in situazioni di fragilità — mamme con bambini, giovani e adulti in percorsi di reinserimento. Il lavoro con la terra non è terapia: è un contesto reale, con responsabilità concrete e risultati visibili.",
+        "Accogliamo persone segnalate dai servizi territoriali che hanno bisogno di un contesto educativo, protetto e strutturato. Qui non trovano un laboratorio simulato: trovano un fondo agricolo vero, con responsabilità concrete e risultati che si vedono.",
       pillars: [
+        "Nuclei mamma-bambino",
+        "Giovani e adulti in fragilità",
+        "Reinserimento socio-lavorativo",
         "Relazione educativa continuativa",
         "Progettazione personalizzata",
-        "Educazione attraverso la quotidianità",
-        "Apprendimento esperienziale",
-        "Natura e processi rigenerativi",
         "Accompagnamento all'autonomia",
       ],
-      note: "Piccoli numeri, presa in carico reale, nessun modello standardizzato.",
+      note: "Piccoli numeri, presa in carico reale, nessun modello standardizzato. Dal 2008.",
     },
     ilLuogo: {
-      label: "Il Luogo",
-      heading: "Alta Val Petronio",
-      headingEm: "Castiglione Chiavarese",
+      label: "Il Luogo · ZSC IT1342806",
+      heading: "Non è lo sfondo.",
+      headingEm: "È il progetto",
       lead:
-        "Una valle stretta e boscosa dell'entroterra ligure, a poca distanza dalla costa ma già immersa in un paesaggio silenzioso, fresco, ricco di acqua e vegetazione. Il terreno confina con zone boscate di latifoglie miste.",
+        "A 672–676 metri sul livello del mare, tra Sestri Levante e l'Alta Val Petronio, dentro la ZSC \u201CMonte Verruga – Roccagrande – Monte Pu\u201D. Sotto i piedi, uno dei substrati geologici più rari d'Europa: le ofioliti, rocce verdi di un antico fondo oceanico.",
       coords: "44.32° N · 9.42° E — 672-676 m s.l.m.",
+      facts: [
+        { v: "3.757", k: "ettari protetti" },
+        { v: "21", k: "habitat Direttiva UE" },
+        { v: "Rete Natura 2000", k: "designata 2017" },
+      ],
     },
     contatti: {
       label: "Contatti",
-      heading: "Vieni a",
-      headingEm: "trovarci",
-      lead: "Per informazioni su soggiorni, miele, percorsi di agricoltura sociale o collaborazioni.",
+      heading: "Siamo un posto vero.",
+      headingEm: "Vieni a trovarci",
+      lead: "Per soggiorni, miele, percorsi di agricoltura sociale, fattoria didattica o collaborazioni.",
       addressLabel: "Dove siamo",
       emailLabel: "Scrivici",
       phoneLabel: "Chiamaci",
     },
     footer: {
-      tagline: "Azienda Agricola Sociale",
+      tagline: "Azienda Agricola Rigenerativa",
       rights: "Tutti i diritti riservati.",
       back: "Torna su",
     },
   },
   en: {
     hero: {
-      kicker: "Farm · Alta Val Petronio",
+      kicker: "Regenerative Farm · Alta Val Petronio, Liguria",
       line1: "Humus",
       line2: "Sapiens",
-      tagline: "We don't farm the land. We inhabit a living system.",
+      tagline: "Soil · People · Community.",
       intro:
-        "Regenerative agriculture, permaculture and human care on the heights of Castiglione Chiavarese, where soil, forest and community grow together.",
+        "A regenerative family farm in the hills behind Sestri Levante, inside a Natura 2000 area. We grow living soil, host people, and give back more than we take.",
       scroll: "Scroll",
       cta: "Discover the project",
     },
-    marquee: ["Regenerative, not decorative", "Nature", "Permaculture", "Wellbeing", "Community", "Living Soil"],
+    marquee: ["Living soil", "Permaculture", "One Health", "Regenerative, not decorative", "Community", "Biodiversity"],
     chiSiamo: {
       label: "About Us",
       heading: "The land as a",
       headingEm: "system to inhabit",
       lead:
-        "Humus Sapiens is a family-run farm nestled in the Alta Val Petronio. A place where land, care and relationship intertwine to generate autonomy, trust and growth.",
+        "Humus is the most alive layer of the soil, where matter becomes nourishment. Sapiens is the wisdom of those who learn by observing. Together, they are the name of this place and its program.",
       chapters: [
         {
           n: "01",
@@ -193,9 +230,9 @@ export const CONTENT = {
         },
         {
           n: "02",
-          title: "The Method",
+          title: "Permaculture & One Health",
           body:
-            "We draw on permaculture and ecosystem design: observe, design, act with care. Every choice follows a logic of system, not of consumption.",
+            "Not a rural aesthetic but a design logic: observe before acting, integrate rather than segregate. Soil, plants, animals and people are one single system of health.",
         },
         {
           n: "03",
@@ -205,83 +242,98 @@ export const CONTENT = {
         },
         {
           n: "04",
-          title: "Regeneration",
+          title: "Regeneration, not preservation",
           body:
-            "Regenerated soil produces more, holds more water, hosts more life. A regenerated human being functions better. The logic is the same.",
+            "The goal is not to keep the farm as it is, but to make it richer every year. More living soil, more water retained, more life. Human presence contributes, it doesn't subtract.",
         },
       ],
     },
     agricampeggio: {
-      label: "Regenerative Camp",
-      heading: "A field",
-      headingEm: "that regenerates",
+      label: "Stay · Regenerative Farm Camping",
+      heading: "Not a holiday in the countryside.",
+      headingEm: "The rhythm of a working farm",
       lead:
-        "At 675 metres above sea level, among broadleaf woods and terraces, eight pitches immersed in a developing food forest. Not a campsite: a farmland in active regeneration, where staying means connecting with the processes that keep the soil alive.",
+        "Two farmhouse villas and eight pitches inside a growing food forest at 672 metres, within a Natura 2000 area. Not camping near nature: camping inside a system that is growing. Twenty minutes from the sea at Sestri Levante — a world away.",
       stats: [
-        { v: "675 m", k: "above sea level" },
-        { v: "8", k: "pitches among terraces" },
-        { v: "L.R. 37/2007", k: "authorised project" },
+        { v: "672 m", k: "above sea level" },
+        { v: "8 × 20 m²", k: "pitches in the food forest" },
+        { v: "Authorised", k: "regional law L.R. 37/2007" },
       ],
       quote:
-        "The land is not a resource to consume. It is a system to inhabit — and inhabiting it well is, in itself, a form of care.",
+        "This is not camping near nature: it is camping inside a system that is growing, richer every year than the last.",
     },
     beeHumus: {
       label: "Bee Humus · Regenerative Beekeeping",
-      heading: "Sixty colonies",
-      headingEm: "stitching a territory together",
+      heading: "Bees of the",
+      headingEm: "green rocks",
       lead:
-        "Beekeeping is not a separate activity: it is the connective tissue of the farming system. Sixty colonies as nodes of an ecological network that restores coherence to a fragmented landscape.",
+        "Our hives forage on flora that barely exists anywhere else: the blooms of the ophiolitic soils of the protected area, with rare and often endemic species. The result is honey with aromatic profiles found nowhere else. And bees are the most honest indicator we have: when they are well, the system is well.",
       points: [
+        {
+          t: "Ophiolitic flora",
+          d: "Serpentinites and diabase select an endemic flora that grows only here: honey profiles that exist nowhere else.",
+        },
         {
           t: "Natural selection",
           d: "Queens selected for varroa resistance, without repeated chemical treatments. Each queen carries the adaptive information of the territory.",
         },
         {
-          t: "Trophic calendar",
-          d: "Fruit trees, melliferous hedges and polyphytic meadows compose continuous blooms. The apiary becomes a diagnostic tool for biodiversity.",
-        },
-        {
-          t: "Non-extractive time",
-          d: "Production follows the rhythms of the colony, not the market. The hive keeps its own energetic autonomy.",
+          t: "Health indicator",
+          d: "A stronghold for wild pollinators and a teaching tool. Production follows the rhythms of the colony, not the market.",
         },
       ],
       quote: "The hive is not a honey machine. It is an organism that thinks, decides, adapts.",
     },
+    shop: {
+      label: "Shop · Honey from the farm",
+      heading: "Honey from",
+      headingEm: "ophiolitic blooms",
+      lead:
+        "Cold-extracted, unpasteurised, whole — sold directly, in glass, with no plastic touching your food. The selection will soon grow with new products from the farm.",
+      sizesLabel: "Available sizes",
+      soon: "New products coming soon",
+      order: "Order",
+    },
     raccolti: {
       label: "R'Accolti · Social Farming",
-      heading: "The land is one of the most",
-      headingEm: "honest places to be",
+      heading: "Working the land is not therapy.",
+      headingEm: "It is reality — which is why it works",
       lead:
-        "R'Accolti welcomes people facing fragility — mothers with children, young people and adults in reintegration paths. Working the land is not therapy: it is a real context, with concrete responsibilities and visible results.",
+        "We welcome people referred by public social services who need an educational, protected, structured environment. What they find here is not a simulated workshop but a real working farm, with real responsibilities and visible results.",
       pillars: [
+        "Mothers with children",
+        "Young people & adults in fragility",
+        "Work reintegration pathways",
         "Continuous educational relationship",
         "Personalised design",
-        "Education through daily life",
-        "Experiential learning",
-        "Nature and regenerative processes",
         "Guidance towards autonomy",
       ],
-      note: "Small numbers, real care, no standardised model.",
+      note: "Small numbers, real care, no standardised model. Since 2008.",
     },
     ilLuogo: {
-      label: "The Place",
-      heading: "Alta Val Petronio",
-      headingEm: "Castiglione Chiavarese",
+      label: "The Place · Natura 2000 IT1342806",
+      heading: "Not the backdrop.",
+      headingEm: "The point",
       lead:
-        "A narrow, wooded valley of the Ligurian hinterland, a short distance from the coast yet immersed in a silent, cool landscape, rich in water and vegetation. The land borders mixed broadleaf woodland.",
+        "At 672–676 metres above sea level, between Sestri Levante and the upper Petronio valley, inside the \u201CMonte Verruga – Roccagrande – Monte Pu\u201D protected area. Beneath our feet, one of Europe's rarest geological substrates: ophiolites, green rocks of an ancient ocean floor.",
       coords: "44.32° N · 9.42° E — 672-676 m a.s.l.",
+      facts: [
+        { v: "3,757", k: "protected hectares" },
+        { v: "21", k: "EU Directive habitats" },
+        { v: "Natura 2000", k: "designated 2017" },
+      ],
     },
     contatti: {
       label: "Contact",
-      heading: "Come",
-      headingEm: "visit us",
-      lead: "For information about stays, honey, social farming paths or collaborations.",
+      heading: "We're a real place.",
+      headingEm: "Come and see",
+      lead: "For stays, honey, social farming paths, the educational farm or collaborations.",
       addressLabel: "Where we are",
       emailLabel: "Write us",
       phoneLabel: "Call us",
     },
     footer: {
-      tagline: "Social Farm",
+      tagline: "Regenerative Farm",
       rights: "All rights reserved.",
       back: "Back to top",
     },

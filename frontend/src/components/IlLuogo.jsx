@@ -15,7 +15,7 @@ export default function IlLuogo() {
     <section id="il-luogo" data-testid="illuogo-section" ref={ref} className="relative h-[110vh] w-full overflow-hidden">
       <motion.img
         style={{ y }}
-        src={IMAGES.liguria}
+        src={IMAGES.luogo}
         alt="Alta Val Petronio"
         className="absolute inset-0 w-full h-[125%] object-cover"
         loading="lazy"
@@ -41,11 +41,26 @@ export default function IlLuogo() {
           >
             {t.lead}
           </motion.p>
+
+          <div className="mt-10 grid grid-cols-3 gap-4 md:gap-8 max-w-2xl">
+            {t.facts.map((fct, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ amount: 0.5 }}
+                transition={{ duration: 0.7, delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="font-display text-3xl md:text-5xl text-[#F5F3E9]">{fct.v}</div>
+                <div className="font-mono-label text-[9px] md:text-[10px] tracking-label text-[#D3D9C9] mt-1 leading-tight">{fct.k}</div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         <div className="flex items-center justify-between border-t border-[#F5F3E9]/25 pt-6">
           <span className="font-mono-label text-[10px] md:text-xs tracking-label text-[#F5F3E9]/80">{t.coords}</span>
-          <span className="font-mono-label text-[10px] md:text-xs tracking-label text-[#F5F3E9]/80">[ IMG · PANORAMA ]</span>
+          <span className="font-mono-label text-[10px] md:text-xs tracking-label text-[#F5F3E9]/80">Loc. Baresi · Castiglione Chiavarese</span>
         </div>
       </div>
     </section>
