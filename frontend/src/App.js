@@ -10,6 +10,7 @@ import BeeHumus from "@/components/BeeHumus";
 import Shop from "@/components/Shop";
 import RAccolti from "@/components/RAccolti";
 import IlLuogo from "@/components/IlLuogo";
+import Blog from "@/components/Blog";
 import Contatti from "@/components/Contatti";
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
             <Shop />
             <RAccolti />
             <IlLuogo />
+            <Blog />
             <Contatti />
           </main>
         </div>

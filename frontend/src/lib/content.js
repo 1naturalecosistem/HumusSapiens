@@ -28,6 +28,7 @@ export const NAV = {
     { id: "shop", label: "Shop" },
     { id: "raccolti", label: "R'Accolti" },
     { id: "il-luogo", label: "Il Luogo" },
+    { id: "radici", label: "Radici" },
     { id: "contatti", label: "Contatti" },
   ],
   en: [
@@ -37,6 +38,7 @@ export const NAV = {
     { id: "shop", label: "Shop" },
     { id: "raccolti", label: "R'Accolti" },
     { id: "il-luogo", label: "The Place" },
+    { id: "radici", label: "Roots" },
     { id: "contatti", label: "Contact" },
   ],
 };
@@ -66,6 +68,65 @@ export const SHOP = {
     ],
   },
 };
+
+// Radici blog articles (part of the Radici newsletter). Body fetched from /public/articles.
+export const ARTICLES = [
+  {
+    id: "permacultura",
+    file: "/articles/01-permacultura.md",
+    cover: "https://images.pexels.com/photos/17846380/pexels-photo-17846380.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    date: "2026-07-24",
+    mins: 6,
+    cat: { it: "La via rigenerativa", en: "The regenerative way" },
+    title: "Cos'è la permacultura e i 12 principi di Holmgren",
+    excerpt:
+      "La permacultura non è giardinaggio bio: è un metodo di progettazione. Cosa significa davvero e cosa dicono i 12 principi di David Holmgren, con esempi concreti dal campo.",
+  },
+  {
+    id: "socialita-api",
+    file: "/articles/02-socialita-api.md",
+    cover: "https://images.pexels.com/photos/971355/pexels-photo-971355.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    date: "2026-07-24",
+    mins: 5,
+    cat: { it: "Diario del fondo", en: "Farm diary" },
+    title: "La socialità delle api: come funziona una colonia",
+    excerpt:
+      "Regina, operaie, fuchi, danza dell'ape e feromoni: come 50.000 api coordinano un solo organismo senza un capo. La biologia dell'alveare spiegata semplice.",
+  },
+  {
+    id: "impollinatori",
+    file: "/articles/03-impollinatori.md",
+    cover: "https://images.pexels.com/photos/38625063/pexels-photo-38625063.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    date: "2026-07-24",
+    mins: 6,
+    cat: { it: "Il problema", en: "The problem" },
+    title: "La crisi degli impollinatori nel mondo",
+    excerpt:
+      "Il 75% delle colture alimentari dipende dagli impollinatori, e molti sono in declino. Cause, numeri verificati (IPBES) e cosa funziona davvero per invertire la rotta.",
+  },
+  {
+    id: "microplastiche",
+    file: "/articles/04-microplastiche.md",
+    cover: "https://images.pexels.com/photos/27798146/pexels-photo-27798146.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    date: "2026-07-24",
+    mins: 6,
+    cat: { it: "Tossicità quotidiana", en: "Everyday toxicity" },
+    title: "Microplastiche: che succede nel mondo?",
+    excerpt:
+      "Le microplastiche sono ovunque: oceani, aria, cibo, sangue umano. Cosa dicono i dati verificati, cosa sappiamo sulla salute e cosa l'Europa sta già facendo. Senza allarmismo.",
+  },
+  {
+    id: "nutrizione",
+    file: "/articles/05-nutrizione.md",
+    cover: "https://images.pexels.com/photos/31834232/pexels-photo-31834232.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    date: "2026-07-24",
+    mins: 7,
+    cat: { it: "Il problema", en: "The problem" },
+    title: "Nutrizione: il futuro sta nelle nostre radici?",
+    excerpt:
+      "Frutta e verdura contengono meno nutrienti rispetto a 50 anni fa: cosa dicono davvero i dati, perché succede e cosa c'entrano il suolo vivo e le nostre radici.",
+  },
+];
 
 export const CONTENT = {
   it: {
@@ -187,6 +248,20 @@ export const CONTENT = {
         { v: "21", k: "habitat Direttiva UE" },
         { v: "Rete Natura 2000", k: "designata 2017" },
       ],
+    },
+    blog: {
+      label: "Radici · Il Blog",
+      heading: "Cosa dice",
+      headingEm: "la scienza",
+      lead:
+        "Radici è la nostra newsletter. Una volta al mese: cosa succede nel fondo, cosa dice la scienza su ciò che mangiamo e tocchiamo ogni giorno, e come si costruisce un'alternativa. Gratis, senza rumore.",
+      read: "Leggi l'articolo",
+      close: "Chiudi",
+      min: "min di lettura",
+      newsletterTitle: "Iscriviti a Radici",
+      newsletterNote: "Gratis, senza rumore. Un'email al mese.",
+      subscribe: "Iscriviti",
+      emailPlaceholder: "La tua email",
     },
     contatti: {
       label: "Contatti",
@@ -322,6 +397,20 @@ export const CONTENT = {
         { v: "21", k: "EU Directive habitats" },
         { v: "Natura 2000", k: "designated 2017" },
       ],
+    },
+    blog: {
+      label: "Roots · The Blog",
+      heading: "What the",
+      headingEm: "science says",
+      lead:
+        "Roots is our newsletter. Once a month: life on the farm, what science says about what we eat and touch every day, and how an alternative gets built. Free, no noise.",
+      read: "Read the article",
+      close: "Close",
+      min: "min read",
+      newsletterTitle: "Subscribe to Roots",
+      newsletterNote: "Free, no noise. One email a month.",
+      subscribe: "Subscribe",
+      emailPlaceholder: "Your email",
     },
     contatti: {
       label: "Contact",

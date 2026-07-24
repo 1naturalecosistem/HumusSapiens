@@ -32,6 +32,41 @@ export default function Hero() {
         <SeedCanvas />
       </motion.div>
 
+      {/* Logo sprout — the germoglio, floating with subtle 3D motion */}
+      <motion.div
+        style={{ y: yCanvas }}
+        className="absolute right-[6vw] md:right-[9vw] top-[9vh] md:top-[7vh] z-[5] pointer-events-none"
+        aria-hidden="true"
+      >
+        {/* soft honey glow behind */}
+        <div
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[42vh] h-[42vh] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(212,137,36,0.20) 0%, transparent 62%)" }}
+        />
+        <div style={{ perspective: 1000 }}>
+          <motion.img
+            src="/sprout.png"
+            alt=""
+            data-testid="hero-sprout"
+            className="relative h-[52vh] md:h-[68vh] w-auto"
+            initial={{ opacity: 0, y: 40, rotateZ: -4 }}
+            animate={{
+              opacity: 1,
+              y: [0, -14, 0],
+              rotateZ: [-1.5, 1.5, -1.5],
+              rotateY: [-6, 6, -6],
+            }}
+            transition={{
+              opacity: { duration: 1.4, delay: 0.6, ease: [0.22, 1, 0.36, 1] },
+              y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
+              rotateZ: { duration: 9, repeat: Infinity, ease: "easeInOut" },
+              rotateY: { duration: 11, repeat: Infinity, ease: "easeInOut" },
+            }}
+            style={{ transformStyle: "preserve-3d" }}
+          />
+        </div>
+      </motion.div>
+
       {/* soft radial vignette */}
       <div className="absolute inset-0 z-[1] pointer-events-none" style={{
         background: "radial-gradient(circle at 50% 40%, transparent 40%, rgba(245,243,233,0.6) 100%)",
