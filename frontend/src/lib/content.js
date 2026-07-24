@@ -69,62 +69,90 @@ export const SHOP = {
   },
 };
 
+// Blog pillars — used for filtering; grows as articles grow.
+export const PILLARS = {
+  tossicita: { it: "Tossicità quotidiana", en: "Everyday toxicity" },
+  problema: { it: "Il problema", en: "The problem" },
+  rigenerativa: { it: "La via rigenerativa", en: "The regenerative way" },
+  diario: { it: "Diario del fondo", en: "Farm diary" },
+};
+
 // Radici blog articles (part of the Radici newsletter). Body fetched from /public/articles.
 export const ARTICLES = [
   {
     id: "permacultura",
+    pillar: "rigenerativa",
     file: "/articles/01-permacultura.md",
+    fileEn: "/articles/en/01-permaculture.md",
     cover: "https://images.pexels.com/photos/17846380/pexels-photo-17846380.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     date: "2026-07-24",
     mins: 6,
-    cat: { it: "La via rigenerativa", en: "The regenerative way" },
     title: "Cos'è la permacultura e i 12 principi di Holmgren",
+    titleEn: "What permaculture is, and Holmgren's 12 principles",
     excerpt:
       "La permacultura non è giardinaggio bio: è un metodo di progettazione. Cosa significa davvero e cosa dicono i 12 principi di David Holmgren, con esempi concreti dal campo.",
+    excerptEn:
+      "Permaculture isn't organic gardening: it's a design method. What it really means and what David Holmgren's 12 principles say, with concrete examples from the field.",
   },
   {
     id: "socialita-api",
+    pillar: "diario",
     file: "/articles/02-socialita-api.md",
+    fileEn: "/articles/en/02-bee-sociality.md",
     cover: "https://images.pexels.com/photos/971355/pexels-photo-971355.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     date: "2026-07-24",
     mins: 5,
-    cat: { it: "Diario del fondo", en: "Farm diary" },
     title: "La socialità delle api: come funziona una colonia",
+    titleEn: "The sociality of bees: how a colony works",
     excerpt:
       "Regina, operaie, fuchi, danza dell'ape e feromoni: come 50.000 api coordinano un solo organismo senza un capo. La biologia dell'alveare spiegata semplice.",
+    excerptEn:
+      "Queen, workers, drones, the bee dance and pheromones: how 50,000 bees coordinate one organism with no leader. The biology of the hive, made simple.",
   },
   {
     id: "impollinatori",
+    pillar: "problema",
     file: "/articles/03-impollinatori.md",
+    fileEn: "/articles/en/03-pollinators.md",
     cover: "https://images.pexels.com/photos/38625063/pexels-photo-38625063.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     date: "2026-07-24",
     mins: 6,
-    cat: { it: "Il problema", en: "The problem" },
     title: "La crisi degli impollinatori nel mondo",
+    titleEn: "The global pollinator crisis",
     excerpt:
       "Il 75% delle colture alimentari dipende dagli impollinatori, e molti sono in declino. Cause, numeri verificati (IPBES) e cosa funziona davvero per invertire la rotta.",
+    excerptEn:
+      "75% of food crops depend on pollinators, and many are in decline. Causes, verified numbers (IPBES) and what actually works to turn things around.",
   },
   {
     id: "microplastiche",
+    pillar: "tossicita",
     file: "/articles/04-microplastiche.md",
+    fileEn: "/articles/en/04-microplastics.md",
     cover: "https://images.pexels.com/photos/27798146/pexels-photo-27798146.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     date: "2026-07-24",
     mins: 6,
-    cat: { it: "Tossicità quotidiana", en: "Everyday toxicity" },
     title: "Microplastiche: che succede nel mondo?",
+    titleEn: "Microplastics: what's happening in the world?",
     excerpt:
       "Le microplastiche sono ovunque: oceani, aria, cibo, sangue umano. Cosa dicono i dati verificati, cosa sappiamo sulla salute e cosa l'Europa sta già facendo. Senza allarmismo.",
+    excerptEn:
+      "Microplastics are everywhere: oceans, air, food, human blood. What the verified data say, what we know about health, and what Europe is already doing. No alarmism.",
   },
   {
     id: "nutrizione",
+    pillar: "problema",
     file: "/articles/05-nutrizione.md",
+    fileEn: "/articles/en/05-nutrition.md",
     cover: "https://images.pexels.com/photos/31834232/pexels-photo-31834232.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     date: "2026-07-24",
     mins: 7,
-    cat: { it: "Il problema", en: "The problem" },
     title: "Nutrizione: il futuro sta nelle nostre radici?",
+    titleEn: "Nutrition: does the future lie in our roots?",
     excerpt:
       "Frutta e verdura contengono meno nutrienti rispetto a 50 anni fa: cosa dicono davvero i dati, perché succede e cosa c'entrano il suolo vivo e le nostre radici.",
+    excerptEn:
+      "Fruit and vegetables hold fewer nutrients than 50 years ago: what the data really say, why it happens, and what living soil and our roots have to do with it.",
   },
 ];
 
@@ -251,6 +279,7 @@ export const CONTENT = {
     },
     blog: {
       label: "Radici · Il Blog",
+      all: "Tutti",
       heading: "Cosa dice",
       headingEm: "la scienza",
       lead:
@@ -400,6 +429,7 @@ export const CONTENT = {
     },
     blog: {
       label: "Roots · The Blog",
+      all: "All",
       heading: "What the",
       headingEm: "science says",
       lead:

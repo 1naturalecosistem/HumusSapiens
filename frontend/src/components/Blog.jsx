@@ -3,30 +3,35 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowUpRight, X, Clock } from "lucide-react";
 import { useLang } from "../lib/i18n";
-import { CONTENT, ARTICLES, CONTACT } from "../lib/content";
+import { CONTENT, ARTICLES, PILLARS, CONTACT } from "../lib/content";
 import { Reveal, RevealWords } from "./Reveal";
 
 function stripFrontmatter(md) {
-  if (md.startsWith("---")) {
-    const end = md.indexOf("\n---", 3);
-    if (end !== -1) return md.slice(md.indexOf("\n", end + 1) + 1).trim();
+  let out = md;
+  if (out.startsWith("---")) {
+    const end = out.indexOf("\n---", 3);
+    if (end !== -1) out = out.slice(out.indexOf("\n", end + 1) + 1).trim();
   }
-  return md;
+  // drop the leading H1 (title already shown in the modal header)
+  out = out.replace(/^#\s+.*\n+/, "");
+  return out.trim();
 }
 
 function ArticleModal({ article, t, onClose }) {
   const { lang } = useLang();
   const [body, setBody] = useState(null);
+  const file = lang === "en" ? article.fileEn : article.file;
+  const title = lang === "en" ? article.titleEn : article.title;
 
   useEffect(() => {
     let active = true;
     setBody(null);
-    fetch(article.file)
+    fetch(file)
       .then((r) => r.text())
       .then((txt) => { if (active) setBody(stripFrontmatter(txt)); })
       .catch(() => { if (active) setBody("Errore nel caricamento."); });
     return () => { active = false; };
-  }, [article]);
+  }, [file]);
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -63,12 +68,12 @@ function ArticleModal({ article, t, onClose }) {
             <X size={18} />
           </button>
           <div className="absolute bottom-4 left-6 right-6">
-            <span className="font-mono-label text-[10px] tracking-label text-[#D3D9C9]">{article.cat[lang]}</span>
+            <span className="font-mono-label text-[10px] tracking-label text-[#D3D9C9]">{PILLARS[article.pillar][lang]}</span>
           </div>
         </div>
 
         <div className="px-6 md:px-12 py-8 md:py-12">
-          <h2 className="font-display text-3xl md:text-5xl text-[#1A3626] leading-[1.02] mb-4">{article.title}</h2>
+          <h2 className="font-display text-3xl md:text-5xl text-[#1A3626] leading-[1.02] mb-4">{title}</h2>
           <div className="flex items-center gap-2 font-mono-label text-[10px] tracking-label text-[#1A3626]/50 mb-8">
             <Clock size={12} /> {article.mins} {t.min}
           </div>
@@ -92,6 +97,11 @@ export default function Blog() {
   const t = CONTENT[lang].blog;
   const [active, setActive] = useState(null);
   const [email, setEmail] = useState("");
+  const [filter, setFilter] = useState("all");
+
+  // pillars present, in first-seen order
+  const pillarKeys = ARTICLES.reduce((acc, a) => (acc.includes(a.pillar) ? acc : [...acc, a.pillar]), []);
+  const filtered = filter === "all" ? ARTICLES : ARTICLES.filter((a) => a.pillar === filter);
 
   const subscribe = useCallback(
     (e) => {
@@ -119,9 +129,38 @@ export default function Blog() {
           </div>
         </div>
 
+        {/* Filter bar */}
+        <Reveal className="flex flex-wrap gap-3 mb-14" y={16}>
+          <button
+            data-testid="filter-all"
+            onClick={() => setFilter("all")}
+            className={`font-mono-label text-[11px] tracking-label px-5 py-2.5 border transition-colors duration-300 ${
+              filter === "all"
+                ? "bg-[#1A3626] text-[#F5F3E9] border-[#1A3626]"
+                : "bg-transparent text-[#1A3626] border-[#1A3626]/25 hover:border-[#1A3626]"
+            }`}
+          >
+            {t.all}
+          </button>
+          {pillarKeys.map((k) => (
+            <button
+              key={k}
+              data-testid={`filter-${k}`}
+              onClick={() => setFilter(k)}
+              className={`font-mono-label text-[11px] tracking-label px-5 py-2.5 border transition-colors duration-300 ${
+                filter === k
+                  ? "bg-[#1A3626] text-[#F5F3E9] border-[#1A3626]"
+                  : "bg-transparent text-[#1A3626] border-[#1A3626]/25 hover:border-[#1A3626]"
+              }`}
+            >
+              {PILLARS[k][lang]}
+            </button>
+          ))}
+        </Reveal>
+
         {/* Articles grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14">
-          {ARTICLES.map((a, i) => (
+          {filtered.map((a, i) => (
             <Reveal key={a.id} delay={(i % 3) * 0.08} y={34}>
               <button
                 data-testid={`article-card-${a.id}`}
@@ -131,21 +170,21 @@ export default function Blog() {
                 <div className="relative overflow-hidden aspect-[4/3] bg-[#D3D9C9] mb-5">
                   <img
                     src={a.cover}
-                    alt={a.title}
+                    alt={lang === "en" ? a.titleEn : a.title}
                     loading="lazy"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.06]"
                   />
                   <div className="absolute top-3 left-3 font-mono-label text-[9px] tracking-label text-[#1A3626] bg-[#F5F3E9]/90 px-2.5 py-1">
-                    {a.cat[lang]}
+                    {PILLARS[a.pillar][lang]}
                   </div>
                 </div>
                 <div className="flex items-center gap-2 font-mono-label text-[10px] tracking-label text-[#1A3626]/45 mb-3">
                   <Clock size={11} /> {a.mins} {t.min}
                 </div>
                 <h3 className="font-display text-2xl md:text-3xl text-[#1A3626] leading-[1.05] mb-3 transition-colors duration-300 group-hover:text-[#D48924]">
-                  {a.title}
+                  {lang === "en" ? a.titleEn : a.title}
                 </h3>
-                <p className="font-body text-[#1A3626]/65 text-sm leading-relaxed mb-4 line-clamp-3">{a.excerpt}</p>
+                <p className="font-body text-[#1A3626]/65 text-sm leading-relaxed mb-4 line-clamp-3">{lang === "en" ? a.excerptEn : a.excerpt}</p>
                 <span className="inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-label text-[#1A3626] link-underline">
                   {t.read}
                   <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
