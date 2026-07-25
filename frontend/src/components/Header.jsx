@@ -47,7 +47,7 @@ export default function Header() {
             </span>
           </button>
 
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
             {items.map((it) => (
               <button
                 key={it.id}

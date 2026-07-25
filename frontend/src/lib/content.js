@@ -1,13 +1,15 @@
 // Centralized bilingual content + image placeholders.
 // Replace any image URL below with your own photography later.
 
+// Real farm photos live in /public (source: Foto e Video/Foto HS/).
+// beekeepers + honeyJar are still stock: waiting for real Bee Humus shots.
 export const IMAGES = {
-  soilHands: "https://images.pexels.com/photos/20960018/pexels-photo-20960018.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=700",
-  tentForest: "https://images.unsplash.com/photo-1642776475450-6f5cb5ff6c8c?auto=format&fit=crop&w=1200&q=80",
+  soilHands: "/casale.jpg", // aerial view of the farm
+  tentForest: "/terrazza.jpg", // picnic table overlooking the sea
   beekeepers: "https://images.pexels.com/photos/2260932/pexels-photo-2260932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1000&w=800",
   honeyJar: "https://images.pexels.com/photos/4921856/pexels-photo-4921856.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1000&w=800",
-  community: "https://images.pexels.com/photos/31374933/pexels-photo-31374933.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1000&w=800",
-  luogo: "/luogo.jpg", // real Val Petronio photo provided by client
+  community: "/tramonto.jpg", // sunset over the valley fence
+  luogo: "/valle.jpg", // wide sunset panorama towards the sea
 };
 
 export const CONTACT = {
@@ -18,6 +20,7 @@ export const CONTACT = {
   phoneRaw: "+393278160257",
   region: "Alta Val Petronio · Liguria · 672 m s.l.m.",
   piva: "P.IVA 02446430999",
+  cin: "CIN IT010013B5EKQITTKX",
 };
 
 export const NAV = {
@@ -305,6 +308,38 @@ export const CONTENT = {
       tagline: "Azienda Agricola Rigenerativa",
       rights: "Tutti i diritti riservati.",
       back: "Torna su",
+      privacy: "Privacy",
+    },
+    privacy: {
+      title: "Informativa Privacy",
+      updated: "Ultimo aggiornamento: luglio 2026",
+      close: "Chiudi",
+      sections: [
+        {
+          h: "Titolare del trattamento",
+          p: "Azienda Agricola “Humus Sapiens” di Giovanni Spena — Loc. Baresi 15, 16030 Castiglione Chiavarese (GE) · hs.az.agri@gmail.com · P.IVA 02446430999.",
+        },
+        {
+          h: "Cookie e tracciamento",
+          p: "Questo sito non utilizza cookie, strumenti di analisi o sistemi di tracciamento. Nessun dato di navigazione viene raccolto o condiviso a fini di profilazione.",
+        },
+        {
+          h: "Dati di contatto",
+          p: "I pulsanti di contatto, ordine e iscrizione alla newsletter aprono il tuo programma di posta: i dati che ci invii (indirizzo email e contenuto del messaggio) sono usati esclusivamente per risponderti e gestire la tua richiesta (art. 6.1.b GDPR). Non vengono ceduti a terzi né usati per altre finalità.",
+        },
+        {
+          h: "Newsletter Radici",
+          p: "L'iscrizione avviene su tua richiesta via email. L'indirizzo è usato solo per l'invio della newsletter mensile; puoi disiscriverti in ogni momento scrivendo a hs.az.agri@gmail.com.",
+        },
+        {
+          h: "Servizi di terze parti",
+          p: "I caratteri tipografici sono caricati da Google Fonts: alla richiesta, il tuo indirizzo IP viene trasmesso ai server di Google. Il provider di hosting può registrare log tecnici (indirizzo IP, orario di accesso) necessari al funzionamento e alla sicurezza del sito.",
+        },
+        {
+          h: "I tuoi diritti",
+          p: "Puoi esercitare in ogni momento i diritti previsti dagli artt. 15–22 del GDPR (accesso, rettifica, cancellazione, limitazione, opposizione) scrivendo al titolare. Hai inoltre il diritto di proporre reclamo al Garante per la Protezione dei Dati Personali.",
+        },
+      ],
     },
   },
   en: {
@@ -455,6 +490,38 @@ export const CONTENT = {
       tagline: "Regenerative Farm",
       rights: "All rights reserved.",
       back: "Back to top",
+      privacy: "Privacy",
+    },
+    privacy: {
+      title: "Privacy Policy",
+      updated: "Last updated: July 2026",
+      close: "Close",
+      sections: [
+        {
+          h: "Data controller",
+          p: "Azienda Agricola “Humus Sapiens” di Giovanni Spena — Loc. Baresi 15, 16030 Castiglione Chiavarese (GE), Italy · hs.az.agri@gmail.com · VAT 02446430999.",
+        },
+        {
+          h: "Cookies and tracking",
+          p: "This website uses no cookies, analytics or tracking tools. No browsing data is collected or shared for profiling purposes.",
+        },
+        {
+          h: "Contact data",
+          p: "Contact, order and newsletter buttons open your own email client: the data you send us (email address and message content) is used solely to reply and handle your request (art. 6.1.b GDPR). It is never shared with third parties or used for other purposes.",
+        },
+        {
+          h: "Radici newsletter",
+          p: "Subscription happens at your request via email. Your address is used only to send the monthly newsletter; you can unsubscribe at any time by writing to hs.az.agri@gmail.com.",
+        },
+        {
+          h: "Third-party services",
+          p: "Typefaces are served by Google Fonts: on request, your IP address is transmitted to Google's servers. The hosting provider may keep technical logs (IP address, access time) required for the operation and security of the site.",
+        },
+        {
+          h: "Your rights",
+          p: "You may exercise at any time the rights set out in arts. 15–22 GDPR (access, rectification, erasure, restriction, objection) by writing to the controller. You also have the right to lodge a complaint with the Italian Data Protection Authority (Garante).",
+        },
+      ],
     },
   },
 };

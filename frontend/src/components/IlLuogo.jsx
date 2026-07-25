@@ -17,7 +17,7 @@ export default function IlLuogo() {
         style={{ y }}
         src={IMAGES.luogo}
         alt="Alta Val Petronio"
-        className="absolute inset-0 w-full h-[125%] object-cover"
+        className="absolute inset-x-0 -top-[15%] w-full h-[140%] object-cover"
         loading="lazy"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#1A3626]/85 via-[#1A3626]/25 to-[#1A3626]/40" />

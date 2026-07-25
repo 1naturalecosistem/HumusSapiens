@@ -14,11 +14,11 @@ export default function ChiSiamo() {
   return (
     <section id="chi-siamo" data-testid="chisiamo-section" className="relative py-28 md:py-40 bg-[#F5F3E9]">
       <div className="mx-auto max-w-[1500px] px-6 md:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 mb-20 md:mb-28">
-          <div className="md:col-span-1">
-            <span className="font-mono-label text-xs tracking-label text-[#D48924]">{t.label}</span>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-20 md:mb-28">
+          <div className="md:col-span-3">
+            <span className="font-mono-label text-xs tracking-label text-[#D48924] pt-3 block">{t.label}</span>
           </div>
-          <h2 className="md:col-span-10 md:col-start-2 font-display font-light text-[#1A3626] text-4xl sm:text-6xl lg:text-7xl leading-[0.95]">
+          <h2 className="md:col-span-9 font-display font-light text-[#1A3626] text-4xl sm:text-6xl lg:text-7xl leading-[0.95]">
             <RevealWords text={t.heading} />
             <span className="italic block text-[#2f4c3a]">
               <RevealWords text={t.headingEm} />
@@ -33,13 +33,10 @@ export default function ChiSiamo() {
               <motion.img
                 style={{ y }}
                 src={IMAGES.soilHands}
-                alt="Suolo vivo"
-                className="absolute inset-0 w-full h-[120%] object-cover"
+                alt="Vista aerea del casale di Humus Sapiens"
+                className="absolute inset-x-0 -top-[15%] w-full h-[135%] object-cover object-[50%_100%]"
                 loading="lazy"
               />
-              <div className="absolute bottom-4 left-4 font-mono-label text-[10px] tracking-label text-[#F5F3E9] bg-[#1A3626]/70 px-3 py-1.5">
-                [ IMG · SUOLO VIVO ]
-              </div>
             </div>
             <Reveal className="mt-8" y={20}>
               <p className="font-display italic text-2xl md:text-3xl text-[#1A3626] leading-snug">

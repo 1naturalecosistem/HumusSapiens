@@ -31,7 +31,7 @@ export default function BeeHumus() {
         <div ref={ref} className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-stretch">
           {/* image tall */}
           <div className="md:col-span-4 relative overflow-hidden aspect-[3/4] md:aspect-auto md:min-h-[560px]">
-            <motion.img style={{ y: y1 }} src={IMAGES.honeyJar} alt="Miele" className="absolute inset-0 w-full h-[120%] object-cover" loading="lazy" />
+            <motion.img style={{ y: y1 }} src={IMAGES.honeyJar} alt="Miele" className="absolute inset-x-0 -top-[17%] w-full h-[137%] object-cover" loading="lazy" />
             <div className="absolute bottom-4 left-4 font-mono-label text-[10px] tracking-label text-[#2B231D] bg-[#D48924] px-3 py-1.5">[ IMG · MIELE ]</div>
           </div>
 
@@ -47,7 +47,7 @@ export default function BeeHumus() {
 
           {/* image */}
           <div className="md:col-span-4 relative overflow-hidden aspect-[3/4] md:aspect-auto md:min-h-[560px]">
-            <motion.img style={{ y: y2 }} src={IMAGES.beekeepers} alt="Apicoltori" className="absolute inset-0 w-full h-[120%] object-cover" loading="lazy" />
+            <motion.img style={{ y: y2 }} src={IMAGES.beekeepers} alt="Apicoltori" className="absolute inset-x-0 -top-[17%] w-full h-[137%] object-cover" loading="lazy" />
             <div className="absolute bottom-4 left-4 font-mono-label text-[10px] tracking-label text-[#2B231D] bg-[#D48924] px-3 py-1.5">[ IMG · APIARIO ]</div>
           </div>
         </div>

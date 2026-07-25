@@ -36,13 +36,10 @@ export default function Agricampeggio() {
           <motion.img
             style={{ scale }}
             src={IMAGES.tentForest}
-            alt="Agricampeggio nel bosco"
+            alt="Terrazza panoramica del fondo verso il mare"
             className="w-full h-full object-cover"
             loading="lazy"
           />
-          <div className="absolute top-6 left-6 font-mono-label text-[10px] tracking-label text-[#F5F3E9] bg-[#1A3626]/60 px-3 py-1.5">
-            [ IMG · PIAZZOLE ]
-          </div>
         </div>
 
         <div className="mx-auto max-w-[1500px] px-6 md:px-10">

@@ -39,23 +39,30 @@ export function MaskLines({ lines, className = "", lineClassName = "", stagger =
 }
 
 // Word-level reveal for section headings on scroll.
+// The viewport observer must sit on the (unclipped) container: the shifted
+// words are fully clipped by their mask, so observing them directly would
+// never intersect and the heading would stay hidden.
 export function RevealWords({ text, className = "", once = false }) {
   const words = text.split(" ");
   return (
-    <span className={className} aria-label={text}>
+    <motion.span
+      className={className}
+      aria-label={text}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once, amount: 0.3 }}
+    >
       {words.map((w, i) => (
         <span key={i} className="line-mask" style={{ display: "inline-block", verticalAlign: "top" }}>
           <motion.span
             className="inline-block"
-            initial={{ y: "110%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once, amount: 0.5 }}
+            variants={{ hidden: { y: "110%" }, visible: { y: 0 } }}
             transition={{ duration: 0.85, ease, delay: i * 0.05 }}
           >
             {w}&nbsp;
           </motion.span>
         </span>
       ))}
-    </span>
+    </motion.span>
   );
 }
